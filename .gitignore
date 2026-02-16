@@ -1,0 +1,97 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Test results
+test-results/
+allure-results/
+allure-report/
+playwright-report/
+coverage/
+
+# Playwright browser cache
+.playwright/
+browser_downloads/
+playwright/.auth/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.env.*.local
+*.iml
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Video recordings
+**/*.webm
+**/*.mp4
+
+# Screenshots
+test-results/screenshots/
+
+# Playwright trace files
+**/*.trace
+
+# CI/CD
+.github/workflows/secrets.yml
+
+# Local development
+.local/
+.tmp/
+temp/
+
+# Editor backups
+*.bak
+*.backup
+*~
+
+# Sensitive files
+*.key
+*.pem
+*.pfx
+*.p12
+credentials.json
+secrets.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache directories
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Output directories
+out/
+build/
+dist/

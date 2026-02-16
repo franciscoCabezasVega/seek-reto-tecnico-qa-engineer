@@ -1,0 +1,63 @@
+{
+  "name": "social-media-qa-automation",
+  "version": "1.0.0",
+  "description": "Automation tests for Social Media QA Platform using Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "test:chromium": "playwright test --project=chromium",
+    "test:chromium:headed": "playwright test --project=chromium --headed",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:auth": "playwright test --project=chromium-auth",
+    "test:auth:all": "playwright test --project=chromium-auth --project=firefox-auth --project=webkit-auth",
+    "test:auth:headed": "playwright test --project=chromium-auth --headed",
+    "test:list": "playwright test --list",
+    "test:list:auth": "playwright test --project=chromium-auth --list",
+    "pretest": "npm run lint",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write \"**/*.{ts,json,md}\"",
+    "clean:allure-results": "rimraf allure-results",
+    "clean:allure-report": "rimraf allure-report",
+    "clean:allure": "npm run clean:allure-results && npm run clean:allure-report",
+    "clean:playwright-report": "rimraf playwright-report test-results",
+    "clean:reports": "npm run clean:allure && npm run clean:playwright-report",
+    "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
+    "allure:open": "allure open ./allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "test:allure": "npm run clean:allure-results && playwright test && npm run allure:report",
+    "test:allure:headed": "npm run clean:allure-results && playwright test --headed && npm run allure:report",
+    "test:allure:chromium": "npm run clean:allure-results && playwright test --project=chromium && npm run allure:report",
+    "test:allure:chromium:headed": "npm run clean:allure-results && playwright test --project=chromium --headed && npm run allure:report",
+    "serve:report": "npx http-server ./allure-report -p 8080 -o"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "automation",
+    "qa",
+    "e2e"
+  ],
+  "author": "Senior QA Engineer",
+  "license": "MIT",
+  "devDependencies": {
+    "@faker-js/faker": "^10.3.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^20.10.5",
+    "@typescript-eslint/eslint-plugin": "^6.16.0",
+    "@typescript-eslint/parser": "^6.16.0",
+    "allure-commandline": "^2.36.0",
+    "allure-playwright": "^3.4.5",
+    "dotenv": "^16.3.1",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
